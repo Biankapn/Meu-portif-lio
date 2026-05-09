@@ -25,7 +25,7 @@
     font-family: 'poppins', sans-serif;
 }
 #container{
-    background-image: url("./imagens/background-desktop.png"); 
+    background-image: url("./background-desktop.png"); 
     background-size: cover;
     background-attachment: fixed;
     background-repeat: no-repeat;
@@ -248,7 +248,7 @@ span{
           flex-direction: column;
           align-items: center;
           background-color: var(--color-primary-1);
-          background-image: url("./imagens/bg-about.png");
+          background-image: url("./bg-about.png");
           min-height: calc(100vh - 96px);
           box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
           border-radius: 20px;
@@ -333,7 +333,7 @@ span{
 }
 @media (min-width:768px){
     #container{
-        background-image: url('./imagens/background-desktop.png');
+        background-image: url('./background-desktop.png');
         background-size: cover;
         background-position:start ;
         background-repeat: no-repeat;
@@ -369,7 +369,7 @@ span{
     align-items: center;
     justify-content: center;
     background-color: var(--color-primary-1);
-    background-image: url('./imagens/background.png');
+    background-image: url('./background.png');
     background-size: cover;
     background-repeat: no-repeat;
     background-position: center;
