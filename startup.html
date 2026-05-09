@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="index.css">
+    <title>EcoTroca</title>
+    <style>
+        /* Estilo simples para o formulário de cadastro */
+        .form-cadastro {
+            display: none;
+            position: fixed;
+            top: 20%;
+            left: 50%;
+            transform: translate(-50%, -20%);
+            background-color: white;
+            padding: 20px;
+            border: 2px solid #6730af;
+            border-radius: 8px;
+            z-index: 1000;
+        }
+        .overlay {
+            display: none;
+            position: fixed;
+            top:0;
+            left:0;
+            width: 100%;
+            height:100%;
+            background-color: rgba(0,0,0,0.5);
+            z-index: 999;
+        }
+    </style>
+</head>
+<header>
+    <h1>
+        <img width="48" height="48" src="https://img.icons8.com/emoji/48/recycling-symbol-emoji.png" alt="recycling-symbol-emoji" class="logo"/>
+        TrocaFácil
+    </h1>
+    <ul>
+        <li><a href="index.html">Início</a></li>
+        <li><a href="sobre.html">Sobre nós</a></li>
+        <li>
+         <a href="cadastrar.html"><button class="btn-cadastrar">Cadastrar</button></a>  
+        </li>
+    </ul>
+</header>
+<body>
+<div class="titulo">
+    <h1>Troque de forma sustentável</h1>
+    <p>Participe de nossa comunidade de troca de objetos.
+       Reaproveite os itens que não usa mais e ajude o meio ambiente!</p>
+</div>
+
+<div class="catalogo">
+    <h2>Catálogo</h2>
+</div>
+
+<div class="catalogos">
+    <div class="card" data-categoria="Livros">
+        <img src="https://cbk.com.br/wp-content/uploads/2021/02/dicas-para-organizar-o-acervo-da-biblioteca.png" alt="Livros">
+        <h3>Livros</h3>
+        <p>Livro em bom estado</p>
+        <button class="btn-trocar">Quero trocar</button>
+    </div>
+
+    <div class="card" data-categoria="Roupas">
+        <img src="https://static.portaldaindustria.com.br/portaldaindustria/noticias/media/imagem_plugin/roupasnovaral.jpg" alt="Roupas">
+        <h3>Roupas</h3>
+        <p>Roupas em ótimo estado</p>
+        <button class="btn-trocar">Quero trocar</button>
+    </div>
+
+    <div class="card" data-categoria="Videogames">
+        <img src="https://i0.wp.com/jornalcomunicacao.ufpr.br/wp-content/uploads/2023/10/jornalcomunicacao.ufpr.br-strongo-impacto-dos-videogames-na-sociedadestrong-foto-ensaio-videogame-scaled.jpg?fit=2560%2C1678&ssl=1" alt="videogames">
+        <h3>videogames</h3>
+        <p>Consoles portáteis em bom estado</p>
+        <button class="btn-trocar">Quero trocar</button>
+    </div>
+
+    <div class="card" data-categoria="Jogos">
+        <img src="i885069.png" alt="jogos">
+        <h3>Jogos</h3>
+        <p>Jogos em ótimo estado</p>
+        <button class="btn-trocar">Quero trocar</button>
+    </div>
+</div>
+
+<!-- Formulário de cadastro -->
+<div class="overlay"></div>
+<div class="form-cadastro">
+    <h3>Cadastrar Item</h3>
+    <label>Nome do item:</label>
+    <input type="text" id="nomeItem"><br><br>
+    <label>Descrição:</label>
+    <input type="text" id="descItem"><br><br>
+    <button id="salvarItem">Salvar</button>
+    <button id="fecharForm">Fechar</button>
+</div>
+<div class="rodape">
+<footer>
+    <p>&copy 2025 TrocaFácil. Todos os direitos reservados.</p>
+</footer>   
+</div>
+ 
+
+<script>
+    const btnTrocar = document.querySelectorAll('.btn-trocar');
+
+    btnTrocar.forEach(btn => {
+        btn.addEventListener('click', (e) => {
+            const cardAtual = e.target.closest('.card');
+            const itemAtual = cardAtual.querySelector('h3').innerText;
+            const categoria = cardAtual.getAttribute('data-categoria');
+
+            // pega todos os itens da mesma categoria
+            const itensMesmoTipo = [...document.querySelectorAll(`.card[data-categoria="${categoria}"]`)]
+                .filter(c => c !== cardAtual);
+
+            if(itensMesmoTipo.length === 0){
+                alert(`Não há outro item de ${categoria} disponível para trocar com "${itemAtual}".`);
+                return;
+            }
+
+            // lista opções de troca
+            let opcoesTexto = `Escolha com qual item de ${categoria} você quer trocar "${itemAtual}":\n`;
+            itensMesmoTipo.forEach((c, i) => {
+                opcoesTexto += `${i+1} - ${c.querySelector('h3').innerText}\n`;
+            });
+
+            const escolha = prompt(opcoesTexto);
+
+            const escolhido = itensMesmoTipo[parseInt(escolha)-1];
+            if(escolhido){
+                const nomeEscolhido = escolhido.querySelector('h3').innerText;
+
+                // Faz a troca (trocando apenas os nomes e descrições para simplificar)
+                const tempNome = cardAtual.querySelector('h3').innerText;
+                const tempDesc = cardAtual.querySelector('p').innerText;
+
+                cardAtual.querySelector('h3').innerText = escolhido.querySelector('h3').innerText;
+                cardAtual.querySelector('p').innerText = escolhido.querySelector('p').innerText;
+
+                escolhido.querySelector('h3').innerText = tempNome;
+                escolhido.querySelector('p').innerText = tempDesc;
+
+                alert(`Troca realizada!\n"${itemAtual}" foi trocado por "${nomeEscolhido}"`);
+            } else {
+                alert("Opção inválida ou cancelada.");
+            }
+        });
+    });
+</script>
+</body>
+</html>
+
+
+
+        

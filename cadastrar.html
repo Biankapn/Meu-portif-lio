@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Cadastro</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: #f4f6f8;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .form-container {
+      background: #fff;
+      padding: 30px 40px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      width: 350px;
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 20px;
+      font-size: 24px;
+      color: #333;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 5px;
+      font-weight: bold;
+      color: #555;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 15px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      outline: none;
+      transition: border 0.3s;
+    }
+
+    input:focus, select:focus {
+      border-color: rgb(2, 102, 2);
+    }
+
+    .buttons {
+      display: flex;
+      justify-content: space-between;
+      color: white;
+    }
+
+    button {
+      flex: 1;
+      padding: 10px;
+      margin: 5px;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    button[type="submit"] {
+      background: rgb(2, 102, 2);
+      color: #fff;
+    }
+
+    button[type="submit"]:hover {
+      background:  rgb(2, 102, 2);
+    }
+
+    button[type="reset"] {
+      background: rgb(2, 102, 2);
+      color: #fff;
+    }
+
+    button[type="reset"]:hover {
+      background: rgb(2, 102, 2);
+    }
+    .botao button{
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      background-color: rgb(2, 102, 2);
+      color: white;
+   
+    }
+    a {
+      text-decoration: none;
+      text-decoration-line: none;
+      color: white;
+    }
+    
+  </style>
+</head>
+<body>
+  <div class="botao">
+    <a href="index.html"><button>Voltar</button></a>
+  </div>
+  <div class="form-container">
+    <h1>Cadastre-se</h1>
+    <form action="form.php" method="post">
+      <label for="nome">Nome:</label>
+      <input type="text" id="nome" name="nome" required placeholder="Digite seu nome">
+
+      <label for="email">Email:</label>
+      <input type="email" id="email" name="email" required placeholder="Digite seu email">
+
+      <label for="tipo">Tipo:</label>
+      <select name="tipo" id="tipo" required>
+        <option value="">Selecione...</option>
+        <option value="livro">Livro</option>
+        <option value="roupa">Roupa</option>
+        <option value="videogame">Videogame</option>
+        <option value="jogo">Jogo</option>
+      </select>
+ <!--placeholder mostra um texto dentro do campo antes do usuário digitar-->
+      <label for="descricao">Descrição/Informações:</label>
+      <input type="text" id="descricao" name="descricao" required placeholder="Descreva o item ex: nome,gênero.....">
+
+      <div class="buttons">
+        <button type="submit"><a href="msg.html">Cadastrar</a></button>
+        <button type="reset">Limpar</button>
+      </div>
+    </form>
+  </div>
+</body>
+</html>
