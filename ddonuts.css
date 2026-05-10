@@ -1,0 +1,587 @@
+/* Reset */
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Body */
+body{
+    font-family: Arial, Helvetica, sans-serif;
+    overflow-x: hidden;
+    background: black;
+}
+
+/* Cabeçalho */
+header{
+    position: fixed;
+
+    top: 0;
+    left: 0;
+
+    width: 100%;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 20px 40px;
+
+    background: linear-gradient(to right, #ff9ecf, #ffe0b5);
+
+    z-index: 100;
+}
+
+/* Logo */
+header h1{
+    color: white;
+    font-size: 35px;
+}
+
+/* Menu */
+nav ul{
+    display: flex;
+    gap: 25px;
+
+    list-style: none;
+}
+
+/* Links */
+nav a{
+    color: white;
+    text-decoration: none;
+    font-size: 18px;
+
+    transition: 0.3s;
+}
+
+nav a:hover{
+    color: #3f1e1e;
+}
+
+/* Área principal */
+.img{
+    position: relative;
+
+    width: 100vw;
+    height: 100vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    overflow: hidden;
+}
+
+/* Fundo repetido suavizado */
+.img::before{
+    content: "";
+
+    position: absolute;
+    inset: 0;
+
+    background-image: url("Download\ Tiny\ Sprinkles\ On\ White\ Background\ _\ Wallpapers_com.jpeg");
+
+    /* repete lateralmente */
+    background-repeat: repeat-x;
+
+    /* mantém qualidade */
+    background-size: auto 100%;
+
+    background-position: center;
+
+    /* suaviza emendas */
+    filter: blur(8px) brightness(0.7);
+
+    transform: scale(1.05);
+
+    z-index: 1;
+}
+
+/* Imagem principal */
+.img img{
+    position: relative;
+
+    height: 92vh;
+
+    border-radius: 20px;
+
+    z-index: 2;
+
+    box-shadow: 0 0 40px rgba(0,0,0,0.5);
+
+    filter: contrast(1.08) saturate(1.1);
+}
+/* =========================
+   CONTEÚDO (TEXTOS)
+========================= */
+.content{
+
+    /* posiciona no centro */
+    position: absolute;
+
+    top: 78%;
+    left: 50%;
+
+    /* centraliza perfeitamente */
+    transform: translate(-50%, -50%);
+
+    text-align: center;
+
+    color: white;
+
+    /* fica na frente */
+    z-index: 10;
+}
+
+/* Título */
+.content h2{
+    font-size: 55px;
+
+    margin-bottom: 10px;
+}
+
+/* Frase */
+.content p{
+    font-size: 24px;
+}
+
+/* Palavra destacada */
+.content span{
+    color: #ce4c8d;
+}
+
+
+
+/* =========================
+   DONUT
+========================= */
+.donut{
+
+    /* posicionamento */
+    position: absolute;
+
+    top: 42%;
+    left: 50%;
+
+    /* centraliza */
+    transform: translate(-50%, -50%);
+
+    /* camada */
+    z-index: 9;
+
+    /* animação */
+    animation: flutuar 3s ease-in-out infinite;
+}
+
+
+
+/* =========================
+   IMAGEM DO DONUT
+========================= */
+.donut img{
+
+    /* tamanho aumentado */
+    width: 420px;
+
+    /* sombra */
+    filter: drop-shadow(0 0 25px rgba(0,0,0,0.4));
+}
+
+
+
+/* =========================
+   ANIMAÇÃO DE FLUTUAR
+========================= */
+@keyframes flutuar{
+
+    /* posição inicial */
+    0%{
+        transform: translate(-50%, -50%);
+    }
+
+    /* sobe um pouco */
+    50%{
+        transform: translate(-50%, -55%);
+    }
+
+    /* volta */
+    100%{
+        transform: translate(-50%, -50%);
+    }
+}
+/* =========================
+   BOTÕES
+========================= */
+.buttons{
+
+    /* posicionamento */
+    position: absolute;
+
+    top: 91%;
+    left: 50%;
+
+    /* centraliza */
+    transform: translate(-50%, -50%);
+
+    /* deixa os botões lado a lado */
+    display: flex;
+
+    /* espaço entre eles */
+    gap: 20px;
+
+    /* fica na frente */
+    z-index: 10;
+}
+
+
+
+
+/* =========================
+   ESTILO DOS BOTÕES
+========================= */
+.buttons button{
+
+    /* espaçamento interno */
+    padding: 14px 35px;
+
+    /* remove borda */
+    border: none;
+
+    /* arredondamento */
+    border-radius: 40px;
+
+    /* cor */
+    background: linear-gradient(to right, #ff9ecf, #ce47c9);
+
+    /* texto */
+    color: white;
+    font-size: 17px;
+    font-weight: bold;
+
+    /* cursor */
+    cursor: pointer;
+
+    /* animação suave */
+    transition: 0.3s;
+}
+
+
+
+/* =========================
+   EFEITO AO PASSAR O MOUSE
+========================= */
+.buttons button:hover{
+
+    /* aumenta levemente */
+    transform: scale(1.08);
+
+    /* sombra */
+    box-shadow: 0 0 20px rgba(255,255,255,0.4);
+}
+/* =========================
+   FUNDO DOS DESTAQUES
+========================= */
+.destaques{
+
+    /* cor de fundo */
+    background: #f8ead7;
+
+    /* espaçamento */
+    padding: 140px 50px 100px;
+
+    /* deixa os cards lado a lado */
+    display: flex;
+
+    justify-content: center;
+
+    gap: 40px;
+
+    flex-wrap: wrap;
+}
+
+
+/* =========================
+   CARD
+========================= */
+.card{
+
+    /* tamanho */
+    width: 300px;
+    height: 360px;
+
+    /* fundo */
+    background: white;
+
+    /* bordas arredondadas */
+    border-radius: 30px;
+
+    /* sombra */
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+
+    /* posicionamento */
+    position: relative;
+
+    /* centralização */
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: center;
+
+    /* espaço interno */
+    padding: 20px;
+
+    /* animação suave */
+    transition: 0.3s;
+}
+
+
+/* efeito hover */
+.card:hover{
+
+    transform: translateY(-10px);
+}
+
+
+/* =========================
+   ESTRELA
+========================= */
+.star{
+
+    position: absolute;
+
+    top: 20px;
+    right: 20px;
+
+    font-size: 25px;
+
+    color: #ffd700;
+}
+
+
+/* =========================
+   IMAGEM DO DONUT
+========================= */
+.card img{
+
+    width: 180px;
+
+    margin-bottom: 20px;
+
+    /* flutuar */
+    animation: flutuarCard 3s ease-in-out infinite;
+
+    filter: drop-shadow(0 10px 15px rgba(0,0,0,0.2));
+}
+
+
+/* =========================
+   TÍTULO
+========================= */
+.card h3{
+
+    font-size: 28px;
+
+    margin-bottom: 10px;
+
+    color: #7b2ff7;
+}
+
+
+/* =========================
+   TEXTO
+========================= */
+.card p{
+
+    text-align: center;
+
+    color: #666;
+
+    font-size: 16px;
+
+    line-height: 1.5;
+}
+
+
+/* =========================
+   ANIMAÇÃO
+========================= */
+@keyframes flutuarCard{
+
+    0%{
+        transform: translateY(0px);
+    }
+
+    50%{
+        transform: translateY(-10px);
+    }
+
+    100%{
+        transform: translateY(0px);
+    }
+}
+/* =========================
+   TÍTULO DOS DESTAQUES
+========================= */
+.titulo-destaques{
+
+    width: 100%;
+
+    text-align: center;
+
+    font-size: 55px;
+
+    margin-bottom: 50px;
+
+    color: #7b2ff7;
+}
+/* =========================
+   ÁREA DAS NOVIDADES
+========================= */
+.novidades{
+
+    /* nova cor de fundo */
+    background: #fff4fb;
+
+    /* espaçamento interno */
+    padding: 120px 50px;
+
+    /* centraliza conteúdo */
+    text-align: center;
+}
+
+
+
+/* =========================
+   TÍTULO
+========================= */
+.titulo-novidades{
+
+    /* tamanho */
+    font-size: 55px;
+
+    /* cor */
+    color: #ff4ecd;
+
+    /* espaço abaixo */
+    margin-bottom: 60px;
+}
+
+
+
+/* =========================
+   ÁREA DOS CARDS
+========================= */
+.novidades-cards{
+
+    /* deixa os cards lado a lado */
+    display: flex;
+
+    justify-content: center;
+
+    gap: 35px;
+
+    /* quebra linha se necessário */
+    flex-wrap: wrap;
+}
+
+
+
+/* =========================
+   CARD
+========================= */
+.novidade-card{
+
+    /* tamanho */
+    width: 320px;
+
+    /* fundo */
+    background: white;
+
+    /* bordas arredondadas */
+    border-radius: 25px;
+
+    /* espaço interno */
+    padding: 25px;
+
+    /* sombra */
+    box-shadow: 0 10px 20px rgba(0,0,0,0.08);
+
+    /* animação suave */
+    transition: 0.3s;
+}
+
+
+
+/* =========================
+   EFEITO HOVER
+========================= */
+.novidade-card:hover{
+
+    /* sobe levemente */
+    transform: translateY(-10px);
+}
+
+
+
+/* =========================
+   IMAGEM
+========================= */
+.novidade-card img{
+
+    /* largura */
+    width: 100%;
+
+    /* bordas arredondadas */
+    border-radius: 20px;
+
+    /* espaço abaixo */
+    margin-bottom: 20px;
+}
+
+
+
+/* =========================
+   TÍTULO DO CARD
+========================= */
+.novidade-card h3{
+
+    font-size: 28px;
+
+    color: #7b2ff7;
+
+    margin-bottom: 15px;
+}
+
+
+
+/* =========================
+   TEXTO DO CARD
+========================= */
+.novidade-card p{
+
+    color: #666;
+
+    font-size: 16px;
+
+    line-height: 1.5;
+}
+/* =========================
+   RODAPÉ*/
+footer{
+
+    /* cor de fundo */
+    background: linear-gradient(to right, #ff9ecf, #ce47c9);
+
+    /* cor do texto */
+    color: white;
+
+    /* centraliza o texto */
+    text-align: center;
+
+    /* espaçamento */
+    padding: 20px 0;
+}

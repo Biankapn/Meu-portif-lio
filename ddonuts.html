@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="ddonuts.css">
+    <title>Ddunut´s</title>
+</head>
+
+<body id="ínicio">
+
+   <!-- Cabeçalho -->
+   <header>
+        <div class="logo">
+            <h1>Ddunut´s</h1>
+        </div>
+
+        <nav>
+            <ul>
+                <li><a href="#ínicio">Ínicio</a></li>
+                <li><a href="#destaques">Destaques</a></li>
+                <li><a href="#novidades">Novidades</a></li>
+            </ul>
+        </nav>
+   </header>
+
+   <!-- Imagem -->
+ <div class="img"></div>
+ <!-- Conteúdo -->
+<div class="content">
+    <h2>Bem-vindo ao Ddonut´s</h2>
+    <p>Mais que um doce, é uma <span>experiência</span></p>
+</div>
+
+<!-- Donut -->
+<div class="donut">
+    <img src="chocolate.png" alt="Donut de Chocolate">
+</div>
+
+<!--botões-->
+<div class="buttons">
+    <button id="btn-whatsapp" class="btn-fale-conosco">Fale conosco</button>
+    <button id="btn-novidades">Novidades</button>
+</div>
+     <!-- Destaques -->
+<section id="destaques" class="destaques">
+ <h2 class="titulo-destaques">Destaques</h2>
+    <!-- Card 1 -->
+    <div class="card">
+
+        <!-- estrela -->
+        <div class="star"><span>5</span>★</div>
+
+        <!-- imagem -->
+        <img src="morango.png" alt="">
+
+        <!-- texto -->
+        <h3>Morango</h3>
+        <p>Cobertura cremosa e granulados especiais.</p>
+
+    </div>
+
+
+    <!-- Card 2 -->
+    <div class="card">
+
+        <div class="star"><span>4.5</span>★</div>
+
+        <img src="chocolate.png" alt="">
+
+        <h3>Chocolate</h3>
+        <p>Massa macia com chocolate intenso.</p>
+
+    </div>
+
+
+    <!-- Card 3 -->
+    <div class="card">
+
+        <div class="star"><span>4.8</span>★</div>
+
+        <img src="2amores.png" alt="">
+
+        <h3>Dois Amores</h3>
+        <p>Leve, doce e perfeito para qualquer momento.</p>
+
+    </div>
+
+</section>
+
+<!-- =========================
+     NOVIDADES
+========================= -->
+<section id="novidades" class="novidades">
+
+    <!-- título -->
+    <h2 class="titulo-novidades">Novidades</h2>
+
+
+    <!-- área dos cards -->
+    <div class="novidades-cards">
+
+        <!-- Card 1 -->
+        <div class="novidade-card">
+
+            <!-- imagem -->
+            <img src="salgado.png" alt="">
+
+            <!-- texto -->
+            <h3>Donut Salgado</h3>
+
+            <p>
+                Massa macia com recheio cremoso.
+            </p>
+
+        </div>
+
+
+
+        <!-- Card 2 -->
+        <div class="novidade-card">
+
+            <img src="bolo.png" alt="">
+
+            <h3>Torta Matilda</h3>
+
+            <p>
+                Fofinha e molhadinha, perfeita para qualquer momento.
+            </p>
+
+        </div>
+
+
+
+        <!-- Card 3 -->
+        <div class="novidade-card">
+
+            <img src="cookies.png" alt="">
+
+            <h3>Trio Premium</h3>
+
+            <p>
+                Cookies tradicionais com gotas de chocolate.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- Rodapé -->
+<footer>
+    &copy; 2026 Ddunut´s. Todos os direitos reservados.
+</footer>
+
+<script>
+document.getElementById("btn-novidades").addEventListener("click", function () {
+    document.getElementById("novidades").scrollIntoView({
+        behavior: "smooth"
+    });
+});
+document.getElementById("btn-whatsapp").addEventListener("click", function () {
+    window.open("https://wa.me/5585999609457", "_blank");
+});
+</script>
+</body>
+</html>
